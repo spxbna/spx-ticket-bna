@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SPX Ticket BNA</title>
+  <meta name="theme-color" content="#EE4D2D">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SPX Ticket BNA">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    :root {
+      --cam: #EE4D2D;
+      --cam-dam: #D53F20;
+      --nen: #FFF4F1;
+      --chu: #222;
+      --phu: #666;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--nen);
+      color: var(--chu);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 6px 24px rgba(238, 77, 45, 0.15);
+      text-align: center;
+    }
+    .logo { width: 96px; height: 96px; border-radius: 22px; }
+    h1 { font-size: 22px; margin: 14px 0 4px; }
+    .sub { margin: 0 0 20px; color: var(--phu); font-size: 14px; line-height: 1.5; }
+    .btn {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-chinh { background: var(--cam); color: #fff; }
+    .btn-chinh:active { background: var(--cam-dam); }
+    .btn-phu { background: #fff; color: var(--cam); border: 2px solid var(--cam); }
+    .hidden { display: none !important; }
+    .box {
+      text-align: left;
+      background: var(--nen);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .box b { color: var(--cam-dam); }
+    .box ol { margin: 6px 0 0; padding-left: 20px; }
+    .canhbao {
+      background: #FFF3CD;
+      border: 1px solid #FFE08A;
+      color: #6B5200;
+    }
+    .nho { margin-top: 16px; font-size: 12px; color: #999; line-height: 1.5; }
+    .share-icon {
+      display: inline-block;
+      width: 16px; height: 16px;
+      vertical-align: -3px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="icon-192.png" alt="SPX Express" width="96" height="96">
+    <h1>SPX Ticket BNA</h1>
+    <p class="sub">Quản lý Ticket (BN A Mega SOC)<br>Chỉ dành cho tài khoản Google công ty (@spxexpress.com)</p>
+
+    <div id="canhbaoTrinhDuyet" class="box canhbao hidden">
+      <b>Bạn đang mở trong ứng dụng chat.</b> Hãy bấm menu <b>⋮</b> hoặc biểu tượng <b>chia sẻ</b>
+      rồi chọn <b>"Mở bằng trình duyệt"</b> (Chrome trên Android, Safari trên iPhone) để cài được app.
+    </div>
+
+    <button id="nutCai" class="btn btn-chinh hidden" type="button">Cài đặt ứng dụng</button>
+
+    <div id="huongDanIOS" class="box hidden">
+      <b>Cài trên iPhone (dùng Safari):</b>
+      <ol>
+        <li>Bấm nút <b>Chia sẻ</b>
+          <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>
+          ở thanh dưới.</li>
+        <li>Kéo xuống, chọn <b>Thêm vào Màn hình chính</b>.</li>
+        <li>Bấm <b>Thêm</b>. Từ nay mở app bằng icon "SPX Ticket BNA".</li>
+      </ol>
+    </div>
+
+    <div id="huongDanAndroid" class="box hidden">
+      <b>Cài trên Android (dùng Chrome):</b>
+      <ol>
+        <li>Bấm menu <b>⋮</b> ở góc trên bên phải.</li>
+        <li>Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.</li>
+        <li>Bấm <b>Cài đặt / Thêm</b>.</li>
+      </ol>
+    </div>
+
+    <a id="nutMo" class="btn btn-phu" href="#">Mở ứng dụng ngay</a>
+
+    <p class="nho">
+      Đăng nhập bằng tài khoản công ty khi được hỏi. Nếu điện thoại đăng nhập nhiều tài khoản Google
+      và bị báo lỗi, hãy thử mở bằng tab ẩn danh.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ====== CẤU HÌNH: link Apps Script web app (bản triển khai hiện tại) ======
+      var APP_URL = "https://script.google.com/a/macros/spxexpress.com/s/AKfycbxr9DZZxiGVxuSZ4DfOsbFIO4mjmbbaTK1swxOPDSTdD9nRyOfKthlPocxyjO6yMdDg/exec";
+      // =========================================================================
+
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+                  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+      var isStandalone =
+        (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        window.navigator.standalone === true;
+      var params = new URLSearchParams(window.location.search);
+
+      function byId(id) { return document.getElementById(id); }
+      function show(id) { byId(id).classList.remove("hidden"); }
+
+      // 1) Mở từ icon đã cài (hoặc có ?open=1) -> chuyển thẳng sang app ticket
+      if (isStandalone || params.get("open") === "1") {
+        window.location.replace(APP_URL);
+        return;
+      }
+
+      // 2) Nút "Mở ứng dụng ngay"
+      byId("nutMo").setAttribute("href", APP_URL);
+
+      // 3) Phát hiện trình duyệt nhúng trong app chat (không cài được)
+      if (/Zalo|FBAN|FBAV|FB_IAB|Instagram|Line\/|SeaTalk|Seatalk|MicroMessenger|Messenger/i.test(ua)) {
+        show("canhbaoTrinhDuyet");
+      }
+
+      // 4) Service worker (cần để Chrome cho phép cài)
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () { /* bỏ qua */ });
+        });
+      }
+
+      // 5) Android/Chrome: nút cài đặt thật
+      var deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        byId("huongDanAndroid").classList.add("hidden");
+        show("nutCai");
+      });
+      byId("nutCai").addEventListener("click", function () {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function () {
+          deferredPrompt = null;
+          byId("nutCai").classList.add("hidden");
+        });
+      });
+      window.addEventListener("appinstalled", function () {
+        byId("nutCai").classList.add("hidden");
+        byId("huongDanAndroid").classList.add("hidden");
+      });
+
+      // 6) Hướng dẫn thủ công theo hệ điều hành
+      if (isIOS) {
+        show("huongDanIOS");
+      } else if (isAndroid) {
+        // Nếu sau 1,5 giây chưa có nút cài thật thì hiện hướng dẫn thủ công
+        setTimeout(function () {
+          if (byId("nutCai").classList.contains("hidden")) show("huongDanAndroid");
+        }, 1500);
+      }
+    })();
+  </script>
+</body>
+</html>

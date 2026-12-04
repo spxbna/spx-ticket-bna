@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "SPX Ticket BNA",
+  "short_name": "SPX Ticket BNA",
+  "description": "SPX | Quản lý Ticket (BN A Mega SOC)",
+  "lang": "vi",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EE4D2D",
+  "theme_color": "#EE4D2D",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
