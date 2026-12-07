@@ -4,6 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SPX Ticket BNA</title>
+  <script>
+    /* Chạy trước khi vẽ trang: nếu đang mở từ app đã cài thì ẩn hẳn màn hình cài đặt. */
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        var mm = function (m) { return !!(window.matchMedia && window.matchMedia(m).matches); };
+        var standalone = mm("(display-mode: standalone)") || mm("(display-mode: fullscreen)") ||
+          mm("(display-mode: minimal-ui)") || navigator.standalone === true ||
+          /^android-app:\/\//.test(document.referrer || "");
+        var fromApp = q.get("source") === "pwa";
+        var flagged = false;
+        try { flagged = localStorage.getItem("spxInstalled") === "1"; } catch (e) {}
+        if (standalone || fromApp) { try { localStorage.setItem("spxInstalled", "1"); } catch (e) {} }
+        var forceInstall = q.get("install") === "1";
+        if (!forceInstall && (standalone || fromApp || flagged || q.get("open") === "1")) {
+          document.documentElement.className += " auto-open";
+        }
+      } catch (e) {}
+    })();
+  </script>
   <meta name="theme-color" content="#EE4D2D">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -77,6 +97,14 @@
       color: #6B5200;
     }
     .nho { margin-top: 16px; font-size: 12px; color: #999; line-height: 1.5; }
+    .splash { display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; width: 100%; max-width: 420px; padding: 24px; }
+    html.auto-open .card { display: none !important; }
+    html.auto-open .splash { display: flex; }
+    .spin { width: 30px; height: 30px; margin: 18px 0 12px; border: 3px solid #ffd4cb; border-top-color: var(--cam); border-radius: 50%; animation: quay .8s linear infinite; }
+    @keyframes quay { to { transform: rotate(360deg); } }
+    .splash p { margin: 0; color: var(--phu); font-size: 14px; }
+    .splash-help { margin-top: 22px !important; font-size: 12.5px !important; line-height: 1.8; }
+    .splash-help a { color: var(--cam); text-decoration: underline; }
     .share-icon {
       display: inline-block;
       width: 16px; height: 16px;
@@ -85,6 +113,16 @@
   </style>
 </head>
 <body>
+  <div class="splash" id="splash">
+    <img class="logo" src="icon-192.png" alt="SPX Express" width="96" height="96">
+    <div class="spin" aria-hidden="true"></div>
+    <p>Đang mở ứng dụng…</p>
+    <p class="splash-help" id="splashHelp" hidden>
+      Chưa vào được? <a id="splashOpen" href="#">Bấm để mở lại</a><br>
+      <a href="?install=1">Xem hướng dẫn cài đặt</a>
+    </p>
+  </div>
+
   <main class="card">
     <img class="logo" src="icon-192.png" alt="SPX Express" width="96" height="96">
     <h1>SPX Ticket BNA</h1>
@@ -145,8 +183,13 @@
       function byId(id) { return document.getElementById(id); }
       function show(id) { byId(id).classList.remove("hidden"); }
 
-      // 1) Mở từ icon đã cài (hoặc có ?open=1) -> chuyển thẳng sang app ticket
-      if (isStandalone || params.get("open") === "1") {
+      // 1) Đã cài app (mở từ icon, hoặc máy này đã cài) -> vào thẳng app ticket, không hiện nút nào
+      if (document.documentElement.classList.contains("auto-open")) {
+        byId("splashOpen").setAttribute("href", APP_URL);
+        setTimeout(function () { byId("splashHelp").hidden = false; }, 3500);
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.register("sw.js").catch(function () { /* bỏ qua */ });
+        }
         window.location.replace(APP_URL);
         return;
       }
@@ -177,12 +220,16 @@
       byId("nutCai").addEventListener("click", function () {
         if (!deferredPrompt) return;
         deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function () {
+        deferredPrompt.userChoice.then(function (c) {
+          if (c && c.outcome === "accepted") {
+            try { localStorage.setItem("spxInstalled", "1"); } catch (e) {}
+          }
           deferredPrompt = null;
           byId("nutCai").classList.add("hidden");
         });
       });
       window.addEventListener("appinstalled", function () {
+        try { localStorage.setItem("spxInstalled", "1"); } catch (e) {}
         byId("nutCai").classList.add("hidden");
         byId("huongDanAndroid").classList.add("hidden");
       });

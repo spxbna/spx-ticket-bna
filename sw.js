@@ -1,7 +1,7 @@
 /* Service worker tối thiểu cho SPX Ticket BNA.
  * Chỉ lưu đệm các file của trang cài đặt (cùng tên miền github.io).
  * KHÔNG đụng tới dữ liệu ticket: app thật nằm ở script.google.com. */
-const CACHE = "spx-ticket-bna-v1";
+const CACHE = "spx-ticket-bna-v2";
 const SHELL = [
   "./",
   "./index.html",
